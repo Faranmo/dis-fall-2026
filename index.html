@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="COT 6900 Fall 2026 directed independent study: the finding, the six graded deliverables and their files.">
+<title>Monitoring AI Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --raised: #f8fafb; --fg: #13202b; --muted: #536270; --line: #d7dee5;
+  --accent: #0b6a6a; --accent-soft: #e0efee; --accent-ink: #ffffff;
+  --ok: #1e7a3e; --ok-soft: #e2f3e7; --warn: #9a6300; --warn-soft: #fbefd6;
+  --info: #1d5d97; --info-soft: #e2ecf7; --bad: #a2312a; --bad-soft: #f8e3e1; --idle: #6a7580; --idle-soft: #eaeef1;
+  --bar-ref: #8a99a6;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1418; --surface: #162027; --raised: #1b262e; --fg: #e4eaee; --muted: #9aa8b2; --line: #2a363e;
+  --accent: #4fb8b4; --accent-soft: #15302f; --accent-ink: #0e1418;
+  --ok: #6fcf8f; --ok-soft: #163225; --warn: #e3b25a; --warn-soft: #382c13;
+  --info: #79aee0; --info-soft: #16293c; --bad: #ee8a80; --bad-soft: #3b1d1a; --idle: #9aa8b2; --idle-soft: #222c32;
+  --bar-ref: #6c7c87; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1418; --surface: #162027; --raised: #1b262e; --fg: #e4eaee; --muted: #9aa8b2; --line: #2a363e;
+  --accent: #4fb8b4; --accent-soft: #15302f; --accent-ink: #0e1418;
+  --ok: #6fcf8f; --ok-soft: #163225; --warn: #e3b25a; --warn-soft: #382c13;
+  --info: #79aee0; --info-soft: #16293c; --bad: #ee8a80; --bad-soft: #3b1d1a; --idle: #9aa8b2; --idle-soft: #222c32;
+  --bar-ref: #6c7c87; color-scheme: dark }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+a { color: var(--accent); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 10px; }
+.brand { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; }
+.brand b { font-family: var(--font-display); font-size: 17px; }
+.brand span { font-size: 12px; color: var(--muted); }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+nav.tabs a { font: 500 13px var(--font-body); color: var(--muted); text-decoration: none; padding: 5px 11px; border-radius: 999px; }
+nav.tabs a:hover { color: var(--fg); background: var(--raised); }
+nav.tabs a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main .wrap { min-width: 0; padding-block: 26px 56px; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 700; }
+h2 { font-size: 21px; font-weight: 600; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; max-width: 72ch; }
+.lede { font-size: 17px; color: var(--muted); }
+.eyebrow { font: 600 11.5px var(--font-body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card p { color: var(--muted); }
+.card .head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; justify-content: space-between; }
+.big { font: 600 30px var(--font-data); font-variant-numeric: tabular-nums; }
+.w { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.chip { display: inline-block; font: 600 11.5px var(--font-body); letter-spacing: 0.03em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.chip.done { color: var(--ok); background: var(--ok-soft); } .chip.draft { color: var(--warn); background: var(--warn-soft); }
+.chip.prog { color: var(--info); background: var(--info-soft); } .chip.not { color: var(--idle); background: var(--idle-soft); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; font: 500 14px var(--font-body); text-decoration: none; color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 13px; }
+.btn.solid { background: var(--accent); color: var(--accent-ink); }
+.btn:hover { background: var(--accent-soft); } .btn.solid:hover { background: var(--accent); filter: brightness(1.08); }
+.btn small { font-size: 11.5px; opacity: 0.8; }
+.callout { border-left: 3px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 10px 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.callout p { color: var(--fg); }
+.callout .md { display: flex; flex-direction: column; gap: 8px; }
+.callout.warn { border-left-color: var(--warn); }
+.chart { display: flex; flex-direction: column; gap: 9px; }
+.row { display: grid; grid-template-columns: minmax(130px, 34%) 1fr 64px; gap: 10px; align-items: center; font-size: 13.5px; }
+.row .lab { color: var(--muted); min-width: 0; }
+.track { position: relative; height: 16px; background: var(--idle-soft); border-radius: 4px; overflow: hidden; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 4px; }
+.fill.ref { background: var(--bar-ref); } .fill.warn { background: var(--warn); } .fill.bad { background: var(--bad); } .fill.ok { background: var(--ok); }
+.row .v { font-family: var(--font-data); font-variant-numeric: tabular-nums; text-align: right; }
+.axis { display: grid; grid-template-columns: minmax(130px, 34%) 1fr 64px; gap: 10px; font: 11.5px var(--font-data); color: var(--muted); }
+.axis .ticks { display: flex; justify-content: space-between; }
+.stack { display: flex; height: 22px; border-radius: 5px; overflow: hidden; }
+.stack span { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 12px var(--font-body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+td.n { font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.floor td { background: var(--bad-soft); }
+code, .inl { font-family: var(--font-data); font-size: 12.5px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; overflow-wrap: anywhere; }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+small.note { color: var(--muted); font-size: 12.5px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; }
+.toc a { font-size: 13px; text-decoration: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+.doc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; scroll-margin-top: 80px; }
+.doc .head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.doc .md { display: flex; flex-direction: column; gap: 10px; }
+.doc .md h3 { margin-top: 8px; }
+.doc .md h4 { font-size: 15px; margin-top: 6px; }
+.doc .md ul, .doc .md ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.doc .md p, .doc .md li { max-width: 80ch; }
+.doc .md em { color: var(--muted); }
+.doc .md table { font-size: 13.5px; }
+.doc .md hr { border: none; border-top: 1px solid var(--line); margin: 6px 0; width: 100%; }
+.bib h3 { scroll-margin-top: 80px; }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 18px; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 560px) { nav.tabs { margin-left: 0; } .row, .axis { grid-template-columns: 1fr 64px; } .row .lab, .axis > span:first-child { grid-column: 1 / -1; } .doc { padding: 16px; } }
+@media print { header.top { position: static; } .btnrow { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><b>Monitoring AI Agents</b><span>COT 6900 directed independent study, Fall 2026 · Faran Mohammed · Advisor: Dr. Mohammad Ilyas</span></a>
+  <nav class="tabs" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="results.html">Results</a><a href="memos.html">Memos</a><a href="bibliography.html">Bibliography</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<div class="eyebrow">Fall 2026 · final deliverables</div>
+<h1>Can a monitor catch an AI agent going wrong while it works?</h1>
+<p class="lede">And does it still work after the agent's tools change? This study built a testbed that records every action an AI agent takes on six back office tasks while failures are planted, then tested detectors on that record. The results are preliminary.</p>
+
+<h2>The finding</h2>
+<div class="grid g3">
+  <div class="card"><div class="eyebrow">Confident wrong answers</div><div class="big">347 of 457</div><p>times Llama 3.1 8B said a task was done, the checker found the work wrong. Confident wrong answers, not crashes, are the common failure.</p></div>
+  <div class="card"><div class="eyebrow">A tool swap breaks the alarms</div><div class="big">40 of 40</div><p>clean runs were flagged by a Markov detector moved to the other tool set. The best detector (a random forest) mostly keeps its ranking after the swap (within-task AUROC 0.78 and 0.83 against 0.84), but alarm thresholds often fail.</p></div>
+  <div class="card"><div class="eyebrow">A capability floor <span class="chip draft">Post hoc</span></div><div class="big">0 to 5%</div><p>of tasks solved by five small local models on the same plan, so no monitor can be scored on them. With Claude Haiku, the forest's false alarms on clean runs rose from 7 of 93 to 54 of 106 after the tool swap.</p></div>
+</div>
+<div class="btnrow"><a class="btn solid" href="results.html">See all results</a><a class="btn" href="files/01_DIS_End_of_Semester_Report.pdf">Start with the end of semester report</a></div>
+
+<h2>The six graded deliverables of the August 2026 DIS plan</h2>
+<div class="grid g2"><div class="card" id="g1"><div class="head"><span class="w">G1 · 20% of the grade</span><span class="chip done">Done for the core works</span></div>
+<h3>Annotated bibliography</h3><p>Annotations of 25 works (the 12 load-bearing papers of the reading plan and the works the gap and the positioning rest on), prepared with AI assistance; a verified bibliography of 76 entries.</p><div class="btnrow"><a class="btn solid" href="files/05_Annotated_Bibliography.pdf">PDF, 18 pages</a><a class="btn" href="bibliography.html">Read on this site</a></div></div><div class="card" id="g2"><div class="head"><span class="w">G2 · 15% of the grade</span><span class="chip draft">Final, not yet validated</span></div>
+<h3>Failure taxonomy report</h3><p>13 failure modes (11 emergent, 2 adversarial), each defined by what a monitor can observe and when it first becomes visible, compared against MAST, Microsoft v1.0 and v2.0, MLAgentBench and Wang et al. The agreement test with two annotators is not done.</p><div class="btnrow"><a class="btn solid" href="files/03_Failure_Taxonomy_Report.pdf">PDF, 30 pages</a></div></div><div class="card" id="g3"><div class="head"><span class="w">G3 · 20% of the grade</span><span class="chip done">Done late, superseded</span></div>
+<h3>Survey manuscript draft</h3><p>Draft version 4 of Nov 26, 2026 (36 pages), the draft named in the closing memo. It still carries its draft notes and markers. It was not sent at the time, and the final survey (G4) replaces it.</p><div class="btnrow"><a class="btn solid" href="files/G3_Survey_Draft_v4_2026-11-26.pdf">PDF, 36 pages</a></div></div><div class="card" id="g4"><div class="head"><span class="w">G4 · 25% of the grade</span><span class="chip done">Submission ready</span></div>
+<h3>Final survey manuscript</h3><p>35 pages, 75 works, no draft markers, with the gap statement narrowed against the 2026 literature. Proposed venue: ACM Computing Surveys. It is not submitted until Dr. Ilyas approves it and the venue.</p><div class="btnrow"><a class="btn solid" href="files/02_Survey_Final.pdf">PDF, 35 pages</a></div></div><div class="card" id="g5"><div class="head"><span class="w">G5 · 15% of the grade</span><span class="chip done">Done, preliminary</span></div>
+<h3>Instrumented testbed, labeled telemetry dataset, preliminary detection results</h3><p>EXP-01 and the BOAT v2 dataset: 766 labeled runs and 19,239 events (frozen Nov 26), detectors, a tool set transfer test and five pre-registered monitors; plus the post hoc comparison of seven models (Dec 1). The end of semester report, Section 3, summarizes it.</p><div class="btnrow"><a class="btn solid" href="files/07_EXP-01_Model_Comparison.pdf">Seven model report, PDF, 35 pages</a><a class="btn" href="results.html">Results on this site</a></div></div><div class="card" id="g6"><div class="head"><span class="w">G6 · 5% of the grade</span><span class="chip draft">Written at term end</span></div>
+<h3>Biweekly progress memos</h3><p>Eight progress memos, one per two week period, and a closing memo with three requests. They were written on Nov 30 and Dec 1 from the dated record; none was sent during the semester.</p><div class="btnrow"><a class="btn solid" href="memos.html">Read the nine memos</a><a class="btn" href="files/06i_Closing_Memo.pdf">Closing memo PDF</a></div></div></div>
+
+<h2>Also in the package</h2>
+<div class="grid g2">
+  <div class="card"><div class="head"><span class="w">Report · not a graded item</span><span class="chip done">Dec 1, 2026</span></div><h3>End of semester report</h3><p>Six pages, organized by the six graded deliverables, testbed first, with the seven model comparison of Dec 1. The best place to start.</p><div class="btnrow"><a class="btn solid" href="files/01_DIS_End_of_Semester_Report.pdf">PDF, 6 pages</a></div></div>
+  <div class="card"><div class="head"><span class="w">Plan meeting 8 · not a graded item</span><span class="chip draft">Draft v5</span></div><h3>Dissertation proposal draft</h3><p>The plan's timeline asked for a proposal skeleton by Dec 7; it was not a graded deliverable. Version 5 is a full draft, with the seven model results in Section 5.8 and the Spring 2027 plan in Section 7.</p><div class="btnrow"><a class="btn solid" href="files/04_Dissertation_Proposal_v5.pdf">PDF, 12 pages</a></div></div>
+</div>
+
+<div class="callout warn"><p><b>On timing.</b> Most of the work of plan meetings 2 to 6 was done between Nov 24 and Nov 30, later than the plan's dates. The candidacy exam was passed on Oct 26, on time. The memos say this period by period.</p></div>
+<div class="callout"><h3>How AI was used</h3>
+<p>Claude (Anthropic), an AI assistant used through Claude Code, mainly the Opus 5.5 model, with Sonnet 5.5 and Haiku 5.5 for some background tasks, assisted throughout the semester's work: the literature search and the annotations, the testbed code and analysis, checking citations and claims against the sources, and the drafting of the memos and the other documents. Literature summaries were AI pre-reads, then checked against the papers. Llama 3.1 8B and the six other models are the systems under study, not writing tools. Each document's own AI use section gives the details.</p></div>
+
+</div></main>
+<footer><div class="wrap"><span>Faran Mohammed · Florida Atlantic University</span><span>Files from the final package of Dec 1, 2026, 6:24 pm ET</span><span>Site built Dec 2, 2026 · not public</span></div></footer>
+</body>
+</html>

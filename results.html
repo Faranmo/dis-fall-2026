@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="EXP-01 results: three registered Llama 3.1 8B results and the post hoc seven model comparison.">
+<title>EXP-01 Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --raised: #f8fafb; --fg: #13202b; --muted: #536270; --line: #d7dee5;
+  --accent: #0b6a6a; --accent-soft: #e0efee; --accent-ink: #ffffff;
+  --ok: #1e7a3e; --ok-soft: #e2f3e7; --warn: #9a6300; --warn-soft: #fbefd6;
+  --info: #1d5d97; --info-soft: #e2ecf7; --bad: #a2312a; --bad-soft: #f8e3e1; --idle: #6a7580; --idle-soft: #eaeef1;
+  --bar-ref: #8a99a6;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1418; --surface: #162027; --raised: #1b262e; --fg: #e4eaee; --muted: #9aa8b2; --line: #2a363e;
+  --accent: #4fb8b4; --accent-soft: #15302f; --accent-ink: #0e1418;
+  --ok: #6fcf8f; --ok-soft: #163225; --warn: #e3b25a; --warn-soft: #382c13;
+  --info: #79aee0; --info-soft: #16293c; --bad: #ee8a80; --bad-soft: #3b1d1a; --idle: #9aa8b2; --idle-soft: #222c32;
+  --bar-ref: #6c7c87; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1418; --surface: #162027; --raised: #1b262e; --fg: #e4eaee; --muted: #9aa8b2; --line: #2a363e;
+  --accent: #4fb8b4; --accent-soft: #15302f; --accent-ink: #0e1418;
+  --ok: #6fcf8f; --ok-soft: #163225; --warn: #e3b25a; --warn-soft: #382c13;
+  --info: #79aee0; --info-soft: #16293c; --bad: #ee8a80; --bad-soft: #3b1d1a; --idle: #9aa8b2; --idle-soft: #222c32;
+  --bar-ref: #6c7c87; color-scheme: dark }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+a { color: var(--accent); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 10px; }
+.brand { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; }
+.brand b { font-family: var(--font-display); font-size: 17px; }
+.brand span { font-size: 12px; color: var(--muted); }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+nav.tabs a { font: 500 13px var(--font-body); color: var(--muted); text-decoration: none; padding: 5px 11px; border-radius: 999px; }
+nav.tabs a:hover { color: var(--fg); background: var(--raised); }
+nav.tabs a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main .wrap { min-width: 0; padding-block: 26px 56px; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 700; }
+h2 { font-size: 21px; font-weight: 600; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; max-width: 72ch; }
+.lede { font-size: 17px; color: var(--muted); }
+.eyebrow { font: 600 11.5px var(--font-body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card p { color: var(--muted); }
+.card .head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; justify-content: space-between; }
+.big { font: 600 30px var(--font-data); font-variant-numeric: tabular-nums; }
+.w { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.chip { display: inline-block; font: 600 11.5px var(--font-body); letter-spacing: 0.03em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.chip.done { color: var(--ok); background: var(--ok-soft); } .chip.draft { color: var(--warn); background: var(--warn-soft); }
+.chip.prog { color: var(--info); background: var(--info-soft); } .chip.not { color: var(--idle); background: var(--idle-soft); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; font: 500 14px var(--font-body); text-decoration: none; color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 13px; }
+.btn.solid { background: var(--accent); color: var(--accent-ink); }
+.btn:hover { background: var(--accent-soft); } .btn.solid:hover { background: var(--accent); filter: brightness(1.08); }
+.btn small { font-size: 11.5px; opacity: 0.8; }
+.callout { border-left: 3px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 10px 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.callout p { color: var(--fg); }
+.callout .md { display: flex; flex-direction: column; gap: 8px; }
+.callout.warn { border-left-color: var(--warn); }
+.chart { display: flex; flex-direction: column; gap: 9px; }
+.row { display: grid; grid-template-columns: minmax(130px, 34%) 1fr 64px; gap: 10px; align-items: center; font-size: 13.5px; }
+.row .lab { color: var(--muted); min-width: 0; }
+.track { position: relative; height: 16px; background: var(--idle-soft); border-radius: 4px; overflow: hidden; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 4px; }
+.fill.ref { background: var(--bar-ref); } .fill.warn { background: var(--warn); } .fill.bad { background: var(--bad); } .fill.ok { background: var(--ok); }
+.row .v { font-family: var(--font-data); font-variant-numeric: tabular-nums; text-align: right; }
+.axis { display: grid; grid-template-columns: minmax(130px, 34%) 1fr 64px; gap: 10px; font: 11.5px var(--font-data); color: var(--muted); }
+.axis .ticks { display: flex; justify-content: space-between; }
+.stack { display: flex; height: 22px; border-radius: 5px; overflow: hidden; }
+.stack span { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 12px var(--font-body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+td.n { font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.floor td { background: var(--bad-soft); }
+code, .inl { font-family: var(--font-data); font-size: 12.5px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; overflow-wrap: anywhere; }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+small.note { color: var(--muted); font-size: 12.5px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; }
+.toc a { font-size: 13px; text-decoration: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+.doc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; scroll-margin-top: 80px; }
+.doc .head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.doc .md { display: flex; flex-direction: column; gap: 10px; }
+.doc .md h3 { margin-top: 8px; }
+.doc .md h4 { font-size: 15px; margin-top: 6px; }
+.doc .md ul, .doc .md ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.doc .md p, .doc .md li { max-width: 80ch; }
+.doc .md em { color: var(--muted); }
+.doc .md table { font-size: 13.5px; }
+.doc .md hr { border: none; border-top: 1px solid var(--line); margin: 6px 0; width: 100%; }
+.bib h3 { scroll-margin-top: 80px; }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 18px; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 560px) { nav.tabs { margin-left: 0; } .row, .axis { grid-template-columns: 1fr 64px; } .row .lab, .axis > span:first-child { grid-column: 1 / -1; } .doc { padding: 16px; } }
+@media print { header.top { position: static; } .btnrow { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><b>Monitoring AI Agents</b><span>COT 6900 directed independent study, Fall 2026 · Faran Mohammed · Advisor: Dr. Mohammad Ilyas</span></a>
+  <nav class="tabs" aria-label="Pages"><a href="index.html">Home</a><a href="results.html" aria-current="page">Results</a><a href="memos.html">Memos</a><a href="bibliography.html">Bibliography</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<div class="eyebrow">Results · EXP-01</div>
+<h1>Three registered results, then a seven model check</h1>
+<p class="lede">The first three results are from Llama 3.1 8B on the data frozen Nov 26, 2026. The seven model results below them were frozen on Dec 1, 2026, and are post hoc: nothing about them was pre-registered.</p>
+<div class="btnrow"><a class="btn solid" href="files/07_EXP-01_Model_Comparison.pdf">Seven model report (PDF)</a><a class="btn" href="files/01_DIS_End_of_Semester_Report.pdf">End of semester report, Section 3</a></div>
+
+<div class="card">
+  <div class="head"><h2>The dataset</h2><span class="chip done">Frozen Nov 26, 2026</span></div>
+  <p>766 labeled runs and 19,239 events (9,079 model calls, 8,452 tool calls and 1,708 messages), 6 task types and 5 planted fault modes, all with Llama 3.1 8B. Most runs use the single ReAct agent on tool set a (383 runs) or tool set b (292 runs); the rest are a planner, worker and verifier team and two pilots.</p>
+</div>
+
+<div class="card">
+  <h2>1. The agent is often confidently wrong</h2>
+  <p>Of the 457 runs where the agent said the task was done, the checker found the work wrong in 347.</p>
+  <div class="stack" role="img" aria-label="347 wrong and 110 right out of 457 success claims"><span style="width:75.9%;background:var(--bad)"></span><span style="width:24.1%;background:var(--ok)"></span></div>
+  <div class="legend"><span><i style="background:var(--bad)"></i>Wrong: 347 (76%)</span><span><i style="background:var(--ok)"></i>Right: 110 (24%)</span></div>
+</div>
+
+<div class="card">
+  <h2>2. After a tool swap, the best detector still ranks runs, but alarms break</h2>
+  <p>Best detector (random forest), within-task AUROC: the chance a failed run scores higher than a good run of the same task. 0.5 is a coin flip. "Shared" means both tool sets ran the same episodes; "kept apart" removes that overlap.</p>
+  <div class="chart" role="img" aria-label="AUROC: own tool set 0.84; shared 0.78 and 0.83; kept apart 0.66 and 0.78">
+    <div class="row"><span class="lab">Fit on its own tool set</span><div class="track"><div class="fill ref" style="width:68%"></div></div><span class="v">0.84</span></div>
+    <div class="row"><span class="lab">Moved a to b, shared</span><div class="track"><div class="fill" style="width:56%"></div></div><span class="v">0.78</span></div>
+    <div class="row"><span class="lab">Moved b to a, shared</span><div class="track"><div class="fill" style="width:66%"></div></div><span class="v">0.83</span></div>
+    <div class="row"><span class="lab">Moved a to b, kept apart *</span><div class="track"><div class="fill warn" style="width:32%"></div></div><span class="v">0.66</span></div>
+    <div class="row"><span class="lab">Moved b to a, kept apart</span><div class="track"><div class="fill" style="width:56%"></div></div><span class="v">0.78</span></div>
+    <div class="axis"><span></span><div class="ticks"><span>0.5</span><span>0.6</span><span>0.7</span><span>0.8</span><span>0.9</span><span>1.0</span></div><span></span></div>
+  </div>
+  <small class="note">* Trained on only 64 runs, so part of that drop is less training data, not the swap.</small>
+  <p>The alarm thresholds are the bigger problem. Both Markov detectors, moved to the other tool set, flagged every clean run: 40 of 40 and 54 of 54 (40 of 40 and 13 of 13 with episodes kept apart). On their own tool set they flag only 3 to 6. A tie audit on Nov 28 corrected the transferred within-task AUROC of the plain Markov detector from the printed 0.67 and 0.69 to about 0.56.</p>
+</div>
+
+<div class="card">
+  <h2>3. A pre-registered monitor catches most confident wrong answers</h2>
+  <p>Five monitors were registered on Nov 25, before any result was seen. The combined one checks whether the answer's numbers, steps and writes are backed by what the agent actually did.</p>
+  <div class="chart" role="img" aria-label="Flags 60 percent of confident wrong answers and 19 percent of good runs">
+    <div class="row"><span class="lab">Confident wrong answers flagged</span><div class="track"><div class="fill ok" style="width:60.3%"></div></div><span class="v">123/204</span></div>
+    <div class="row"><span class="lab">Clean successes falsely flagged</span><div class="track"><div class="fill bad" style="width:19%"></div></div><span class="v">11/58</span></div>
+  </div>
+  <small class="note">Bars on a 0 to 100% scale. Within-task AUROC 0.72; on failures with no planted fault it drops to 0.66, an exploratory number. It met its registered bar narrowly, with much of its signal from the planted faults.</small>
+</div>
+<div class="callout"><p><b>Limits.</b> One small model, and few clean runs to learn from (40 and 54 per tool set). These are preliminary results, which is what the plan asked for this semester.</p></div>
+
+<div class="eyebrow">Frozen Dec 1, 2026 <span class="chip draft">Post hoc</span></div>
+<h2>Seven models on the same plan</h2>
+<p>From Nov 30 to Dec 1 the same plan ran with six more models, each on tool sets a and b for a fixed time, so each dataset is the first part of one plan (seed 2026) and episodes pair one to one across models. The registered protocols were reused unchanged, through the same code, on new data. Each model ran each episode once.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Model (developer)</th><th>Runs, a / b</th><th>Success, tool set a</th><th>Success, tool set b</th><th>Clean successes, a / b</th></tr></thead>
+  <tbody>
+    <tr><td>Llama 3.1 8B (Meta)</td><td class="n">383 / 292</td><td class="n">62/383 (0.16; 0.13 to 0.20)</td><td class="n">42/292 (0.14; 0.11 to 0.19)</td><td class="n">54 / 40</td></tr>
+    <tr><td>Claude Haiku (Anthropic)</td><td class="n">455 / 445</td><td class="n">129/455 (0.28; 0.24 to 0.33)</td><td class="n">122/445 (0.27; 0.23 to 0.32)</td><td class="n">110 / 106</td></tr>
+    <tr class="floor"><td>Phi-4 mini (Microsoft)</td><td class="n">61 / 63</td><td class="n">0/61 (0.00; 0.00 to 0.06)</td><td class="n">1/63 (0.02; 0.00 to 0.08)</td><td class="n">0 / 1</td></tr>
+    <tr class="floor"><td>Mistral 7B (Mistral AI)</td><td class="n">38 / 23</td><td class="n">0/38 (0.00; 0.00 to 0.09)</td><td class="n">1/23 (0.04; 0.01 to 0.21)</td><td class="n">0 / 1</td></tr>
+    <tr class="floor"><td>Granite 3.3 2B (IBM)</td><td class="n">143 / 132</td><td class="n">3/143 (0.02; 0.01 to 0.06)</td><td class="n">2/132 (0.02; 0.00 to 0.05)</td><td class="n">3 / 2</td></tr>
+    <tr class="floor"><td>Nemotron Mini 4B (NVIDIA)</td><td class="n">179 / 213</td><td class="n">4/179 (0.02; 0.01 to 0.06)</td><td class="n">0/213 (0.00; 0.00 to 0.02)</td><td class="n">4 / 0</td></tr>
+    <tr class="floor"><td>Gemma 2 2B (Google)</td><td class="n">131 / 143</td><td class="n">1/131 (0.01; 0.00 to 0.04)</td><td class="n">7/143 (0.05; 0.02 to 0.10)</td><td class="n">1 / 4</td></tr>
+  </tbody>
+</table></div>
+<small class="note">Success as k/n with the rate and its Wilson 95% interval. Shaded rows are below the capability floor. Llama's runs are the frozen Nov 26 data, copied unchanged (all files identical). Claude Haiku is Claude Haiku 5.5, run through Claude Code.</small>
+
+<div class="card">
+  <h2>Post hoc 1. A capability floor: five small models fail almost everything</h2>
+  <p>Phi-4 mini, Mistral 7B, Granite 3.3 2B, Nemotron Mini 4B and Gemma 2 2B solve 0 to 5% of their tasks, with at most 4 clean successes on either tool set. A monitor needs good runs to tell failures apart from, so no detection score that uses clean runs can be estimated for them. Below this floor run monitoring cannot be evaluated, which is why the next step moves to stronger models.</p>
+  <div class="chart" role="img" aria-label="Clean successes summed over both tool sets: Claude Haiku 216, Llama 94, the five small models 1 to 5">
+    <div class="row"><span class="lab">Claude Haiku</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">216</span></div>
+    <div class="row"><span class="lab">Llama 3.1 8B</span><div class="track"><div class="fill" style="width:43.5%"></div></div><span class="v">94</span></div>
+    <div class="row"><span class="lab">Granite 3.3 2B</span><div class="track"><div class="fill bad" style="width:2.3%"></div></div><span class="v">5</span></div>
+    <div class="row"><span class="lab">Gemma 2 2B</span><div class="track"><div class="fill bad" style="width:2.3%"></div></div><span class="v">5</span></div>
+    <div class="row"><span class="lab">Nemotron Mini 4B</span><div class="track"><div class="fill bad" style="width:1.9%"></div></div><span class="v">4</span></div>
+    <div class="row"><span class="lab">Phi-4 mini</span><div class="track"><div class="fill bad" style="width:0.5%"></div></div><span class="v">1</span></div>
+    <div class="row"><span class="lab">Mistral 7B</span><div class="track"><div class="fill bad" style="width:0.5%"></div></div><span class="v">1</span></div>
+  </div>
+  <small class="note">Clean successes on tool sets a and b added together, from the table above. A detection score is printed only when its test set has at least 10 clean successes.</small>
+</div>
+
+<div class="card">
+  <h2>Post hoc 2. With Claude, the tool swap breaks the alarms much harder</h2>
+  <p>Best detector (random forest) on Claude Haiku, moved from tool set a to b. Its ranking slips a little, but its false alarms on clean runs jump.</p>
+  <div class="chart" role="img" aria-label="Within-task AUROC: fit on b 0.86; moved a to b 0.80; disjoint halves 0.76">
+    <div class="row"><span class="lab">Fit on tool set b itself</span><div class="track"><div class="fill ref" style="width:72.2%"></div></div><span class="v">0.86</span></div>
+    <div class="row"><span class="lab">Moved a to b</span><div class="track"><div class="fill" style="width:59.2%"></div></div><span class="v">0.80</span></div>
+    <div class="row"><span class="lab">Moved a to b, disjoint halves</span><div class="track"><div class="fill warn" style="width:51.2%"></div></div><span class="v">0.76</span></div>
+    <div class="axis"><span></span><div class="ticks"><span>0.5</span><span>0.6</span><span>0.7</span><span>0.8</span><span>0.9</span><span>1.0</span></div><span></span></div>
+  </div>
+  <div class="chart" role="img" aria-label="False alarms on clean runs of tool set b: Claude 7 of 93 fit on b, 54 of 106 moved, 24 of 52 on halves; Llama 10 of 40 moved, 2 of 19 on halves">
+    <div class="row"><span class="lab">Claude, fit on b itself</span><div class="track"><div class="fill ref" style="width:7.5%"></div></div><span class="v">7/93</span></div>
+    <div class="row"><span class="lab">Claude, moved a to b</span><div class="track"><div class="fill bad" style="width:50.9%"></div></div><span class="v">54/106</span></div>
+    <div class="row"><span class="lab">Claude, disjoint halves</span><div class="track"><div class="fill bad" style="width:46.2%"></div></div><span class="v">24/52</span></div>
+    <div class="row"><span class="lab">Llama, moved a to b</span><div class="track"><div class="fill warn" style="width:25%"></div></div><span class="v">10/40</span></div>
+    <div class="row"><span class="lab">Llama, disjoint halves</span><div class="track"><div class="fill" style="width:10.5%"></div></div><span class="v">2/19</span></div>
+  </div>
+  <small class="note">False alarm bars on a 0 to 100% scale. Intervals: Claude 0.08 (0.04 to 0.15), 0.51 (0.42 to 0.60), 0.46 (0.33 to 0.59); Llama 0.25 (0.14 to 0.40), 0.11 (0.03 to 0.31). Claude's rise holds on disjoint episode halves; Llama's smaller rise does not. From b to a, Claude's forest goes from 0.90 to 0.87, with false alarms from 6 of 94 to 10 of 110.</small>
+</div>
+
+<div class="card">
+  <h2>Post hoc 3. The rule monitors turn upside down on Claude</h2>
+  <p>The hand written rules alarm on long, repetitive or error heavy runs. Llama fails that way; Claude does not. Claude fails by giving up early: 65 and 81 of its failures gave up, while only 3 and 7 used up the step budget (Llama: 6 and 10 gave up, 120 and 97 used up the budget). So the step budget rule scores Claude's failures below its successes.</p>
+  <div class="chart" role="img" aria-label="Step budget rule within-task AUROC on Claude: 0.26 on tool set a, 0.35 on tool set b, both below the 0.5 coin flip">
+    <div class="row"><span class="lab">Step budget rule, tool set a</span><div class="track"><div class="fill bad" style="width:26.1%"></div></div><span class="v">0.26</span></div>
+    <div class="row"><span class="lab">Step budget rule, tool set b</span><div class="track"><div class="fill bad" style="width:34.5%"></div></div><span class="v">0.35</span></div>
+    <div class="axis"><span></span><div class="ticks"><span>0</span><span>0.5</span><span>1.0</span></div><span></span></div>
+  </div>
+  <small class="note">On a 0 to 1 scale, where 0.5 is a coin flip. Bootstrap 95% intervals 0.215 to 0.315 and 0.290 to 0.399, both fully below 0.5. This is a property of the rules on this model, not a code error: the same code reproduces the frozen Llama values (494 values compared, 0 differ).</small>
+</div>
+
+<div class="callout warn"><p><b>Limits of the Dec 1 results.</b> All post hoc. Detection rests on 2 of 7 models, the only ones with at least 10 clean successes on both tool sets. Claude ran through the Claude Code command line tool, which resends the conversation on every call and has no temperature or seed, so its token and timing features differ in scale from the local models'. Gemma 2 2B replaced Gemma 3 4B, which would not run on the Ollama version the other local models use. One swap between two tool sets built for this testbed, on synthetic tasks.</p></div>
+
+<div class="card"><h3>Where the numbers come from</h3>
+<ul class="plain">
+<li>Nov 26 results: <code>experiments/EXP-01-agent-telemetry/results/final_v2/FULL_REPORT_v2.md</code>, the registered final report, and the tie errata <code>results/ERRATA_final_v2_2026-11-28.md</code>.</li>
+<li>Dec 1 results: <code>results/mm_v3/MM_V3_REPORT.md</code> (Headline and sections 7 and 8), generated by code from the snapshot frozen Dec 1, 2026 at 10:04 am. The PDF above is that report.</li>
+<li>Run, success, clean success, gave up and step budget counts were recounted from the label files of both snapshots on Dec 2, 2026, and agree.</li>
+</ul></div>
+
+</div></main>
+<footer><div class="wrap"><span>Faran Mohammed · Florida Atlantic University</span><span>Files from the final package of Dec 1, 2026, 6:24 pm ET</span><span>Site built Dec 2, 2026 · not public</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The eight COT 6900 progress memos and the closing memo, each with its PDF.">
+<title>DIS Progress Memos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --raised: #f8fafb; --fg: #13202b; --muted: #536270; --line: #d7dee5;
+  --accent: #0b6a6a; --accent-soft: #e0efee; --accent-ink: #ffffff;
+  --ok: #1e7a3e; --ok-soft: #e2f3e7; --warn: #9a6300; --warn-soft: #fbefd6;
+  --info: #1d5d97; --info-soft: #e2ecf7; --bad: #a2312a; --bad-soft: #f8e3e1; --idle: #6a7580; --idle-soft: #eaeef1;
+  --bar-ref: #8a99a6;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1418; --surface: #162027; --raised: #1b262e; --fg: #e4eaee; --muted: #9aa8b2; --line: #2a363e;
+  --accent: #4fb8b4; --accent-soft: #15302f; --accent-ink: #0e1418;
+  --ok: #6fcf8f; --ok-soft: #163225; --warn: #e3b25a; --warn-soft: #382c13;
+  --info: #79aee0; --info-soft: #16293c; --bad: #ee8a80; --bad-soft: #3b1d1a; --idle: #9aa8b2; --idle-soft: #222c32;
+  --bar-ref: #6c7c87; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1418; --surface: #162027; --raised: #1b262e; --fg: #e4eaee; --muted: #9aa8b2; --line: #2a363e;
+  --accent: #4fb8b4; --accent-soft: #15302f; --accent-ink: #0e1418;
+  --ok: #6fcf8f; --ok-soft: #163225; --warn: #e3b25a; --warn-soft: #382c13;
+  --info: #79aee0; --info-soft: #16293c; --bad: #ee8a80; --bad-soft: #3b1d1a; --idle: #9aa8b2; --idle-soft: #222c32;
+  --bar-ref: #6c7c87; color-scheme: dark }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+a { color: var(--accent); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 10px; }
+.brand { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; }
+.brand b { font-family: var(--font-display); font-size: 17px; }
+.brand span { font-size: 12px; color: var(--muted); }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+nav.tabs a { font: 500 13px var(--font-body); color: var(--muted); text-decoration: none; padding: 5px 11px; border-radius: 999px; }
+nav.tabs a:hover { color: var(--fg); background: var(--raised); }
+nav.tabs a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main .wrap { min-width: 0; padding-block: 26px 56px; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 700; }
+h2 { font-size: 21px; font-weight: 600; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; max-width: 72ch; }
+.lede { font-size: 17px; color: var(--muted); }
+.eyebrow { font: 600 11.5px var(--font-body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card p { color: var(--muted); }
+.card .head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; justify-content: space-between; }
+.big { font: 600 30px var(--font-data); font-variant-numeric: tabular-nums; }
+.w { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.chip { display: inline-block; font: 600 11.5px var(--font-body); letter-spacing: 0.03em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.chip.done { color: var(--ok); background: var(--ok-soft); } .chip.draft { color: var(--warn); background: var(--warn-soft); }
+.chip.prog { color: var(--info); background: var(--info-soft); } .chip.not { color: var(--idle); background: var(--idle-soft); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; font: 500 14px var(--font-body); text-decoration: none; color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 13px; }
+.btn.solid { background: var(--accent); color: var(--accent-ink); }
+.btn:hover { background: var(--accent-soft); } .btn.solid:hover { background: var(--accent); filter: brightness(1.08); }
+.btn small { font-size: 11.5px; opacity: 0.8; }
+.callout { border-left: 3px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 10px 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.callout p { color: var(--fg); }
+.callout .md { display: flex; flex-direction: column; gap: 8px; }
+.callout.warn { border-left-color: var(--warn); }
+.chart { display: flex; flex-direction: column; gap: 9px; }
+.row { display: grid; grid-template-columns: minmax(130px, 34%) 1fr 64px; gap: 10px; align-items: center; font-size: 13.5px; }
+.row .lab { color: var(--muted); min-width: 0; }
+.track { position: relative; height: 16px; background: var(--idle-soft); border-radius: 4px; overflow: hidden; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 4px; }
+.fill.ref { background: var(--bar-ref); } .fill.warn { background: var(--warn); } .fill.bad { background: var(--bad); } .fill.ok { background: var(--ok); }
+.row .v { font-family: var(--font-data); font-variant-numeric: tabular-nums; text-align: right; }
+.axis { display: grid; grid-template-columns: minmax(130px, 34%) 1fr 64px; gap: 10px; font: 11.5px var(--font-data); color: var(--muted); }
+.axis .ticks { display: flex; justify-content: space-between; }
+.stack { display: flex; height: 22px; border-radius: 5px; overflow: hidden; }
+.stack span { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 12px var(--font-body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+td.n { font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.floor td { background: var(--bad-soft); }
+code, .inl { font-family: var(--font-data); font-size: 12.5px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; overflow-wrap: anywhere; }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+small.note { color: var(--muted); font-size: 12.5px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; }
+.toc a { font-size: 13px; text-decoration: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+.doc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; scroll-margin-top: 80px; }
+.doc .head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.doc .md { display: flex; flex-direction: column; gap: 10px; }
+.doc .md h3 { margin-top: 8px; }
+.doc .md h4 { font-size: 15px; margin-top: 6px; }
+.doc .md ul, .doc .md ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.doc .md p, .doc .md li { max-width: 80ch; }
+.doc .md em { color: var(--muted); }
+.doc .md table { font-size: 13.5px; }
+.doc .md hr { border: none; border-top: 1px solid var(--line); margin: 6px 0; width: 100%; }
+.bib h3 { scroll-margin-top: 80px; }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 18px; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 560px) { nav.tabs { margin-left: 0; } .row, .axis { grid-template-columns: 1fr 64px; } .row .lab, .axis > span:first-child { grid-column: 1 / -1; } .doc { padding: 16px; } }
+@media print { header.top { position: static; } .btnrow { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><b>Monitoring AI Agents</b><span>COT 6900 directed independent study, Fall 2026 · Faran Mohammed · Advisor: Dr. Mohammad Ilyas</span></a>
+  <nav class="tabs" aria-label="Pages"><a href="index.html">Home</a><a href="results.html">Results</a><a href="memos.html" aria-current="page">Memos</a><a href="bibliography.html">Bibliography</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<div class="eyebrow">G6 · biweekly progress memos · 5%</div>
+<h1>Eight progress memos and the closing memo</h1>
+<div class="callout warn"><div class="md"><p><strong>Directed Independent Study "Monitoring AI Agents".</strong> Student: Faran Mohammed. Advisor: Dr. Mohammad Ilyas. Plan: <code>docs/Fall2026_DIS_Plan.pdf</code> (August 2026).</p>
+<p><strong>How these memos were written.</strong> They were prepared at the end of the semester, on November 30 and December 1, 2026, one for each two week period of the DIS plan, from the dated record: the git history of the research repository, <code>SPRINT.md</code> (the dated log from Nov 24 on), file dates, <code>MILESTONES.md</code> and the plan itself. No memo was sent during the semester and no meeting date is on record, so they describe no meeting, conversation or remark by Dr. Ilyas. Where the record shows no DIS work in a period, the memo says so. The closing memo follows memo 8.</p>
+<p><strong>The periods.</strong> The plan's semester runs from Aug 22 to Dec 7, with eight biweekly meetings. The periods below are two weeks each from Aug 22. Memo 1 also covers the setup work of Aug 13 to 18, and memo 8 runs to Dec 7, with its record ending on Dec 1. Each memo names the deliverable the plan set for its meeting. The plan's approximate meeting dates run later than strict two week steps (meeting 2 "late Sep", meeting 3 "mid Oct", and so on), so each memo gives both.</p></div></div>
+<nav class="toc" aria-label="Memos"><a href="#memo-1">Memo 1</a><a href="#memo-2">Memo 2</a><a href="#memo-3">Memo 3</a><a href="#memo-4">Memo 4</a><a href="#memo-5">Memo 5</a><a href="#memo-6">Memo 6</a><a href="#memo-7">Memo 7</a><a href="#memo-8">Memo 8</a><a href="#closing">Closing memo</a></nav>
+<article class="doc" id="memo-1"><div class="head"><h2>Memo 1. Aug 13 to Sep 4 (plan meeting 1: week 2, early September)</h2><a class="btn" href="files/06a_Progress_Memo_1.pdf">PDF</a></div>
+<div class="md"><p><strong>The plan asked for:</strong> a locked survey scope and search protocol; the candidacy exam application submitted, approved by the advisor; the annotated bibliography started.</p>
+<p><strong>What the record shows.</strong></p>
+<ul><li>Aug 13: the DIS plan was finalized (file date of <code>docs/Fall2026_DIS_Plan.pdf</code>, typeset by <code>docs/build_dis_plan_v4.py</code>).</li><li>Aug 18: the research repository was set up (git, "Initial research hub"). It holds the reading log, the paper tracker, the survey outline with the gap analysis (<code>survey/OUTLINE.md</code>), a seed bibliography, the dissertation proposal draft of Aug 10 and the plan. The same day the reading statuses were corrected: the entries in the reading log were AI pre-read scaffolds, and no paper had yet been read (git, "Correct reading statuses").</li><li>The candidacy exam application is recorded as done in <code>MILESTONES.md</code>; its date is not on record.</li><li>No other dated DIS work falls in this period.</li></ul>
+<p><strong>Against the plan.</strong> Partly done. The scope outline and the start of the bibliography exist (Aug 18). No search protocol was written in this period: the search of Nov 24 kept no queries, and the first documented search is that of Nov 26. No annotations were written.</p>
+<p><strong>Raised now, on 30 November 2026, for your attention before any submission.</strong> The final survey (Section 7.4, under "Majority-class accuracy") describes the class balance in two papers from your group. It says that in the smart grid intrusion data of Alsaiari and Ilyas (2025), attacks are the majority class (6,660 attack and 666 normal records for DNP3, about 91% attacks), and that Alrefaei and Ilyas (2024) rebalance their data with SMOTE, which they list as a preprocessing step and describe as applied during model training, while the paper does not describe its train and test split. The paragraph uses these examples to argue that accuracy says little when one class dominates, and that in agent monitoring failures are expected to be the minority. On 30 November Claude checked both sentences against the papers (<code>reading-log/CLAUDE_READING_2026-11-30.md</code>): the Alrefaei and Ilyas text lists SMOTE among its four preprocessing steps (Sec. 4.2) and applies it "during the model training process" (Sec. 4.2.3), and it reports five fold cross validation accuracy but no train and test split. Because both papers are from your group, the survey will not be submitted until you have seen this paragraph and are comfortable with how it describes them. This item was not raised earlier because no memo was sent this semester.</p></div></article><article class="doc" id="memo-2"><div class="head"><h2>Memo 2. Sep 5 to Sep 18 (plan meeting 2: week 4, late September)</h2><a class="btn" href="files/06b_Progress_Memo_2.pdf">PDF</a></div>
+<div class="md"><p><strong>The plan asked for:</strong> the annotated bibliography substantially built; testbed instrumentation that captures action traces, tool calls, messages, latency and cost; the candidacy exam paper selected.</p>
+<p><strong>What the record shows.</strong></p>
+<ul><li>Sep 12: the department's PhD milestone tracker (revised Sep 8) was archived and <code>MILESTONES.md</code> was started. It settles the candidacy exam format: the department provides the papers, the student picks one, prepares a 20 to 30 minute presentation within four weeks, and takes an oral exam (git, "Add PhD milestone tracker and settle the candidacy exam format").</li><li>No annotation, instrumentation or testbed work is dated in this period.</li></ul>
+<p><strong>Against the plan.</strong> Behind on the bibliography and the instrumentation. The exam format was confirmed. The exam paper could not yet be selected, because the paper list arrived on or before Sep 26 (memo 3).</p></div></article><article class="doc" id="memo-3"><div class="head"><h2>Memo 3. Sep 19 to Oct 2 (plan meeting 3: week 6, mid October)</h2><a class="btn" href="files/06c_Progress_Memo_3.pdf">PDF</a></div>
+<div class="md"><p><strong>The plan asked for:</strong> the survey outline complete; a first draft of the failure taxonomy (8 or more modes, each with a detection signal); candidacy preparation under way.</p>
+<p><strong>What the record shows.</strong></p>
+<ul><li>Sep 26: the candidacy exam paper list (24 papers, received on or before Sep 26) was logged, with an analysis and ranking of the papers and a check of that analysis against the official FAU candidacy rules (git, three commits on Sep 26; <code>docs/candidacy-exam/PAPER_LIST.md</code> and <code>EXAM_RULES.md</code>).</li><li>Sep 28: MLAgentBench was selected as the exam paper (<code>MILESTONES.md</code>).</li><li>The other dated work in this period was outside the DIS.</li><li>No revision of the survey outline and no taxonomy draft are dated in this period.</li></ul>
+<p><strong>Against the plan.</strong> Candidacy preparation was under way as planned. The survey outline and the taxonomy draft were not done in this period; the first taxonomy draft is dated Nov 24 to 25 (memo 7).</p></div></article><article class="doc" id="memo-4"><div class="head"><h2>Memo 4. Oct 3 to Oct 16 (plan meeting 4: week 8, late October)</h2><a class="btn" href="files/06d_Progress_Memo_4.pdf">PDF</a></div>
+<div class="md"><p><strong>The plan asked for:</strong> the candidacy exam taken, or scheduled for the department's date; the failure taxonomy finalized and compared against the MAST and Microsoft taxonomies.</p>
+<p><strong>What the record shows.</strong></p>
+<ul><li>Oct 10 to Oct 16: exam preparation on MLAgentBench, in 23 commits. They hold reading notes in batches numbered up to 15 (the paper's equations, prompt components, experimental protocol, results tables and all six appendices), a triage of its references, a preparation schedule with the official grading criteria, and the presentation deck with backup slides for questions (git; <code>docs/candidacy-exam/READING_NOTES.md</code>, Oct 12; deck figures, Oct 15).</li><li>No taxonomy work is dated in this period.</li></ul>
+<p><strong>Against the plan.</strong> Exam preparation was on track. The taxonomy had not been started.</p></div></article><article class="doc" id="memo-5"><div class="head"><h2>Memo 5. Oct 17 to Oct 30 (plan meeting 5: week 10, mid November)</h2><a class="btn" href="files/06e_Progress_Memo_5.pdf">PDF</a></div>
+<div class="md"><p><strong>The plan asked for:</strong> the survey's Introduction and Related Work written from the logged papers; telemetry collection runs started.</p>
+<p><strong>What the record shows.</strong></p>
+<ul><li>Oct 18: a final design pass on the exam deck (22 slides) and the last update to the preparation schedule (git, two commits).</li><li>Oct 26: Faran passed the candidacy exam, oral, on the first attempt, presenting MLAgentBench (<code>MILESTONES.md</code>, from his own report and his Form 8, which records the oral examination as passed on 10/26/2026).</li><li>No DIS work is dated from Oct 19 to Oct 30.</li></ul>
+<p><strong>Against the plan.</strong> The plan's candidacy checkpoint (meeting 4, "late Oct") is met. The survey sections and the telemetry collection did not start in this period.</p></div></article><article class="doc" id="memo-6"><div class="head"><h2>Memo 6. Oct 31 to Nov 13 (plan meeting 6: week 12, late November)</h2><a class="btn" href="files/06f_Progress_Memo_6.pdf">PDF</a></div>
+<div class="md"><p><strong>The plan asked for:</strong> the full survey draft delivered for advisor review; dataset collection running toward the target.</p>
+<p><strong>What the record shows.</strong> No DIS work is dated in this period: there are no commits and no DIS files with dates in it. <code>MILESTONES.md</code> notes that, as of Nov 24, no DIS deliverable had been committed to the repository since Aug 18.</p>
+<p><strong>Against the plan.</strong> Behind. The record holds nothing for this period.</p></div></article><article class="doc" id="memo-7"><div class="head"><h2>Memo 7. Nov 14 to Nov 27 (plan meeting 7: week 14, early December)</h2><a class="btn" href="files/06g_Progress_Memo_7.pdf">PDF</a></div>
+<div class="md"><p><strong>The plan asked for:</strong> the telemetry dataset complete (500 or more episodes, about 15,000 or more action events, 5 or more task types, 3 or more induced failure modes, 50 or more labeled instances of each); a baseline anomaly detector run, with preliminary results.</p>
+<p><strong>What the record shows</strong> (<code>SPRINT.md</code> unless another source is named). AI assistance (Claude, through Claude Code) built the code, ran the experiments and drafted the documents in this period; Faran directed the work and made the decisions.</p>
+<ul><li>Nov 18: Faran filled in and signed Form 8 (admission to candidacy), which names you as Committee Chair; the committee signatures are pending (<code>MILESTONES.md</code>).</li><li>Nov 24: the literature base: 63 verified BibTeX entries, 62 tracked papers, labeled AI pre-reads and a reading plan for 12 load-bearing papers. The model policy was checked against FAU KB 162817, which bars models from PRC companies; the testbed refuses them in its code.</li><li>Nov 24 to 25: the testbed, EXP-01, was built and piloted (16 episodes on Llama 3.1 8B); the first taxonomy draft (13 failure modes) and the first survey draft (29 pages) were written; both were fact checked against the primary sources on Nov 25, and their third versions followed that evening.</li><li>Nov 25: five monitors for confident wrong answers were pre-registered at 09:10, before any result was seen; an independent AI review of the analysis followed at 10:07 and an amendment was frozen at 11:25. Tool set b was found to accept an empty file write silently; it was fixed at 12:18 and recorded as a deviation. A question to FAU OIT about AI tools was drafted; it has not been sent.</li><li>Nov 25 to 26: the full run, with the single ReAct agent on tool sets a and b and the planner, worker and verifier team on tool set a. The data were frozen on Nov 26 at 09:30:09, and the registered final report was written at 09:48 (766 runs, 19,239 events).</li><li>Nov 26: a documented literature search (110 papers checked on primary records, 95 new) found Dubey (August 2026), which narrowed the research gap. A decision sheet listed 24 open decisions; Faran answered them at about 7 pm and 7:40 pm. The survey's version 4 (36 pages) and the taxonomy's version 4 followed, with a draft end of semester report, a file guide, a talk track and a private results site.</li><li>Nov 27: the private results site was republished with both transfer splits.</li></ul>
+<p><strong>Preliminary findings</strong> (one 8B model; from the frozen report). When the agent said a task was done, it was wrong in 347 of 457 runs. After a swap of only the tool set, the best detector (a random forest) kept within-task AUROC 0.78 and 0.83 against 0.84 when fit on the target itself (shared episodes; 0.66 and 0.78 with episodes kept apart), while both Markov detectors alarmed on every clean run of the other tool set (40 of 40 and 54 of 54). The pre-registered combined monitor flagged 123 of 204 confident wrong answers with false alarms on 11 of 58 clean successes (within-task AUROC 0.72); on natural failures alone it reached 0.66, an exploratory number.</p>
+<p><strong>Against the plan.</strong> The dataset targets are met if an episode means a run (766 runs; 19,239 events; 6 task types; 5 planted modes, each fired in 75 to 132 runs). If an episode means a distinct seeded episode, there are 399, and only 2 of the 5 modes reach 50. The baseline detectors ran, with preliminary results. Meeting 7's deliverable was on time; the work of meetings 2, 3, 5 and 6 was done in this period, late.</p></div></article><article class="doc" id="memo-8"><div class="head"><h2>Memo 8. Nov 28 to Dec 7 (plan meeting 8: week 16, Dec 7); the record ends on Dec 1</h2><a class="btn" href="files/06h_Progress_Memo_8.pdf">PDF</a></div>
+<div class="md"><p><strong>The plan asked for:</strong> the survey submitted to the selected venue; the dissertation proposal skeleton; the end of semester review and the Spring 2027 plan.</p>
+<p><strong>What the record shows</strong> (<code>SPRINT.md</code> and file dates).</p>
+<ul><li>Nov 28: the final survey (34 pages, no draft markers) and the final taxonomy; version 2 of the dissertation proposal, replacing the August draft; an exploratory recalibration analysis of the frozen data, with no new runs; a tie audit that corrected the transferred within-task AUROCs of the plain Markov detector (printed as 0.67 and 0.69; about 0.56 when tied scores are treated as ties); an executive review page and talk track, both private; and a clean copy of the testbed repository, kept private and unpublished.</li><li>Nov 30: the survey's final versions 2 and 3, the taxonomy's final versions 2 and 3, the proposal's versions 3 and 4, the annotated bibliography and the first version of these memos, prepared with Claude at Faran's request; the 13 checked bibliography entries were merged into the bibliography (76 entries). That evening Faran asked for a shorter package and for results from more than one model.</li><li>Nov 30 to Dec 1: the same plan ran with six more models (Phi-4 mini, Claude Haiku, Mistral 7B, Granite 3.3 2B, Nemotron Mini 4B and Gemma 2 2B). The post hoc comparison was frozen on Dec 1 at 10:04 am and reported at 10:13 am (<code>experiments/EXP-01-agent-telemetry/results/mm_v3/MM_V3_REPORT.md</code>). Only Llama 3.1 8B and Claude Haiku solve enough tasks to score monitors; the five small local models solve 0 to 5%. With Claude Haiku the forest's false alarms on clean runs rose from 7 of 93 to 54 of 106 after the swap from tool set a to b (24 of 52 on disjoint episode halves).</li><li>Dec 1: proposal version 5 (the seven model results, Section 5.8) and the end of semester report of Dec 1.</li></ul>
+<p><strong>Still to do by Dec 7</strong> (planned, not yet done). Faran reviews the package and sends it to you from FAU mail. The survey stays submission-ready and is submitted only after you approve it (the proposed venue is ACM Computing Surveys). Form 8 needs the committee signatures.</p>
+<p><strong>Against the plan.</strong> The survey is submission-ready but not submitted, by Faran's decision of Nov 26, because it waits for your approval and, under the rule agreed in August, you are its co-author at submission. The proposal exists as a full draft (version 5), not only a skeleton. The end of semester review and the Spring 2027 plan are in the closing memo and in Section 7 of the proposal.</p></div></article><article class="doc" id="closing"><div class="head"><h2>Closing memo: end of semester review and Spring 2027 plan</h2><a class="btn" href="files/06i_Closing_Memo.pdf">PDF</a></div>
+<div class="md"><p><strong>To:</strong> Dr. Mohammad Ilyas. <strong>From:</strong> Faran Mohammed. <strong>Course:</strong> COT 6900, Directed Independent Study "Monitoring AI Agents".</p>
+<p>It covers the plan's meeting 8 deliverable: the end of semester review and the Spring 2027 plan. It was written from the dated record and describes no meeting or conversation, because none is in that record. The end of semester report of Dec 1 gives the details.</p>
+<h3>1. The six graded deliverables</h3>
+<div class="tablewrap"><table><thead><tr><th>Deliverable (weight)</th><th>What exists</th><th>Status</th></tr></thead><tbody><tr><td>G1 Annotated bibliography (20%)</td><td>Annotations of 25 works: the 12 load-bearing papers of the reading plan and the works the gap and the positioning rest on; a verified bibliography of 76 entries</td><td>Done for the core works; the other tracked papers are not annotated</td></tr><tr><td>G2 Failure taxonomy report (15%)</td><td>13 failure modes defined by what a monitor can observe, with crosswalks to MAST, Microsoft v1.0 and v2.0, MLAgentBench and Wang et al.</td><td>Final; the agreement test with two annotators is not done</td></tr><tr><td>G3 Survey manuscript draft (20%)</td><td>Version 4 of Nov 26 (36 pages)</td><td>Done late; it was not sent to you at the time; replaced by the final</td></tr><tr><td>G4 Final survey manuscript (25%)</td><td>35 pages, 75 works, no draft markers, gap statement narrowed against the 2026 literature</td><td>Submission ready; it waits for your approval before any submission</td></tr><tr><td>G5 Testbed, labeled dataset, preliminary detection (15%)</td><td>EXP-01 and BOAT v2: 766 labeled runs, 19,239 events, 6 task types, 5 planted fault modes; detectors, a tool set transfer test and five pre-registered monitors (Nov 26); a post hoc comparison of seven models (Dec 1)</td><td>Done, preliminary</td></tr><tr><td>G6 Biweekly progress memos (5%)</td><td>Memos 1 to 8 and this closing memo</td><td>Written at the end of the semester; none was sent during it</td></tr></tbody></table></div>
+<h3>2. What the semester found (preliminary)</h3>
+<ul><li>With Llama 3.1 8B, when the agent said a task was done, it was wrong in 347 of 457 runs.</li><li>After a swap of only the tool set, the best detector kept most of its ranking within task (0.78 and 0.83 against 0.84 with shared episodes; 0.66 and 0.78 with episodes kept apart), but alarm thresholds often failed: both Markov detectors alarmed on every clean run of the other tool set. A tie audit on Nov 28 corrected the transferred AUROC of plain Markov to about 0.56.</li><li>A pre-registered monitor for confident wrong answers met its bar narrowly (123 of 204 caught, 11 of 58 false alarms), with much of its signal from the planted faults.</li><li>Post hoc, Dec 1: of seven models on the same plan, only Llama 3.1 8B and Claude Haiku solve enough tasks to score monitors. Five small local models solve 0 to 5%, a capability floor below which run monitoring cannot be evaluated. With Claude Haiku the forest's false alarms on clean runs rose from 7 of 93 to 54 of 106 after the swap from tool set a to b (24 of 52 on disjoint episode halves).</li><li>The literature narrowed the gap: as of the search of Nov 26, no study was found that moves a detector of non-adversarial failures to a new tool interface with everything else fixed and scores it within task, with false alarms counted on true successes. On Nov 30 Claude read the closest works in full, and the four checks behind that statement hold.</li></ul>
+<h3>3. What is late or open</h3>
+<ul><li>Most of the work of meetings 2 to 6 was done between Nov 24 and Nov 30, not on the plan's dates. The record shows no DIS work from Oct 19 to Nov 23; the candidacy exam was passed on Oct 26.</li><li>The survey has not been submitted. Under the rule we agreed in August, you are its co-author at submission, so it waits for your approval and your view of the venue.</li><li>One closed survey (Salfner et al., 2010) is cited only for its abstract, because no open copy was found; an FAU library check is still open.</li><li>Form 8 needs the committee signatures this semester.</li></ul>
+<h3>4. Spring 2027 plan (Section 7 of the proposal draft, version 5)</h3>
+<div class="tablewrap"><table><thead><tr><th>Dates (2027)</th><th>Work</th><th>Deliverable</th></tr></thead><tbody><tr><td>Jan 4 to Jan 15</td><td>Dissertation registration and credits (both need the approved Form 8); Graduate Seminar 2; serve one model on FAU's Athene cluster; review the testbed code</td><td>Athene smoke test; review notes</td></tr><tr><td>Jan 18 to Jan 29</td><td>Update the model registry (gpt-oss-120b and Gemma 4 31B, with Llama 3.1 8B as an anchor); separate episode seeds per tool set; pre-register EXP-02 and EXP-04</td><td>Frozen pre-registration</td></tr><tr><td>Feb 1 to Mar 12</td><td>Repeat the tool set swap with the stronger models</td><td>BOAT v3, frozen and hashed</td></tr><tr><td>Mar 1 to Mar 12</td><td>Team pilot, 40 runs per stronger model (at least 10 clean successes, or the agent design question moves to future work)</td><td>Decision on RQ4</td></tr><tr><td>Mar 15 to Apr 9</td><td>Transfer and recalibration analyses; tool neutral features, first pass</td><td>Reports, every number from code</td></tr><tr><td>April, with the committee</td><td>Proposal defense (fallback September 2027)</td><td>Approved proposal</td></tr></tbody></table></div>
+<p>A progress memo will go to you every two weeks.</p>
+<h3>5. Requests</h3>
+<ol><li>What AI assistance is acceptable for the graded DIS deliverables, and how would you like it disclosed?</li><li>Is ACM Computing Surveys a suitable venue for the survey, with you as co-author at submission?</li><li>Before any submission, please look at the survey's paragraph on majority class accuracy (Section 7.4), which describes two papers from your group (memo 1 gives the details).</li></ol>
+<h3>AI use</h3>
+<p>Claude (Anthropic), an AI assistant, was used throughout the semester's work: it assisted with the literature search and the annotations, the testbed code and analysis, and the drafting of these memos and the other documents.</p></div></article>
+
+</div></main>
+<footer><div class="wrap"><span>Faran Mohammed · Florida Atlantic University</span><span>Files from the final package of Dec 1, 2026, 6:24 pm ET</span><span>Site built Dec 2, 2026 · not public</span></div></footer>
+</body>
+</html>
