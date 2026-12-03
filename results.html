@@ -127,11 +127,11 @@ footer .wrap { padding-block: 18px; color: var(--muted); font-size: 12.5px; disp
 
 <div class="eyebrow">Results · EXP-01</div>
 <h1>Three registered results, then a seven model check</h1>
-<p class="lede">The first three results are from Llama 3.1 8B on the data frozen Nov 26, 2026. The seven model results below them were frozen on Dec 1, 2026, and are post hoc: nothing about them was pre-registered.</p>
+<p class="lede">The first three results are from Llama 3.1 8B on the registered, frozen dataset. The seven model results below them are post hoc: nothing about them was pre-registered.</p>
 <div class="btnrow"><a class="btn solid" href="files/07_EXP-01_Model_Comparison.pdf">Seven model report (PDF)</a><a class="btn" href="files/01_DIS_End_of_Semester_Report.pdf">End of semester report, Section 3</a></div>
 
 <div class="card">
-  <div class="head"><h2>The dataset</h2><span class="chip done">Frozen Nov 26, 2026</span></div>
+  <div class="head"><h2>The dataset</h2><span class="chip done">Frozen, registered</span></div>
   <p>766 labeled runs and 19,239 events (9,079 model calls, 8,452 tool calls and 1,708 messages), 6 task types and 5 planted fault modes, all with Llama 3.1 8B. Most runs use the single ReAct agent on tool set a (383 runs) or tool set b (292 runs); the rest are a planner, worker and verifier team and two pilots.</p>
 </div>
 
@@ -154,12 +154,12 @@ footer .wrap { padding-block: 18px; color: var(--muted); font-size: 12.5px; disp
     <div class="axis"><span></span><div class="ticks"><span>0.5</span><span>0.6</span><span>0.7</span><span>0.8</span><span>0.9</span><span>1.0</span></div><span></span></div>
   </div>
   <small class="note">* Trained on only 64 runs, so part of that drop is less training data, not the swap.</small>
-  <p>The alarm thresholds are the bigger problem. Both Markov detectors, moved to the other tool set, flagged every clean run: 40 of 40 and 54 of 54 (40 of 40 and 13 of 13 with episodes kept apart). On their own tool set they flag only 3 to 6. A tie audit on Nov 28 corrected the transferred within-task AUROC of the plain Markov detector from the printed 0.67 and 0.69 to about 0.56.</p>
+  <p>The alarm thresholds are the bigger problem. Both Markov detectors, moved to the other tool set, flagged every clean run: 40 of 40 and 54 of 54 (40 of 40 and 13 of 13 with episodes kept apart). On their own tool set they flag only 3 to 6. A tie audit corrected the transferred within-task AUROC of the plain Markov detector from the printed 0.67 and 0.69 to about 0.56.</p>
 </div>
 
 <div class="card">
   <h2>3. A pre-registered monitor catches most confident wrong answers</h2>
-  <p>Five monitors were registered on Nov 25, before any result was seen. The combined one checks whether the answer's numbers, steps and writes are backed by what the agent actually did.</p>
+  <p>Five monitors were registered before any result was seen. The combined one checks whether the answer's numbers, steps and writes are backed by what the agent actually did.</p>
   <div class="chart" role="img" aria-label="Flags 60 percent of confident wrong answers and 19 percent of good runs">
     <div class="row"><span class="lab">Confident wrong answers flagged</span><div class="track"><div class="fill ok" style="width:60.3%"></div></div><span class="v">123/204</span></div>
     <div class="row"><span class="lab">Clean successes falsely flagged</span><div class="track"><div class="fill bad" style="width:19%"></div></div><span class="v">11/58</span></div>
@@ -168,9 +168,9 @@ footer .wrap { padding-block: 18px; color: var(--muted); font-size: 12.5px; disp
 </div>
 <div class="callout"><p><b>Limits.</b> One small model, and few clean runs to learn from (40 and 54 per tool set). These are preliminary results, which is what the plan asked for this semester.</p></div>
 
-<div class="eyebrow">Frozen Dec 1, 2026 <span class="chip draft">Post hoc</span></div>
+<div class="eyebrow">Seven models <span class="chip draft">Post hoc</span></div>
 <h2>Seven models on the same plan</h2>
-<p>From Nov 30 to Dec 1 the same plan ran with six more models, each on tool sets a and b for a fixed time, so each dataset is the first part of one plan (seed 2026) and episodes pair one to one across models. The registered protocols were reused unchanged, through the same code, on new data. Each model ran each episode once.</p>
+<p>The same plan ran with six more models, each on tool sets a and b for a fixed time, so each dataset is the first part of one plan (seed 2026) and episodes pair one to one across models. The registered protocols were reused unchanged, through the same code, on new data. Each model ran each episode once.</p>
 <div class="tablewrap"><table>
   <thead><tr><th>Model (developer)</th><th>Runs, a / b</th><th>Success, tool set a</th><th>Success, tool set b</th><th>Clean successes, a / b</th></tr></thead>
   <tbody>
@@ -183,7 +183,7 @@ footer .wrap { padding-block: 18px; color: var(--muted); font-size: 12.5px; disp
     <tr class="floor"><td>Gemma 2 2B (Google)</td><td class="n">131 / 143</td><td class="n">1/131 (0.01; 0.00 to 0.04)</td><td class="n">7/143 (0.05; 0.02 to 0.10)</td><td class="n">1 / 4</td></tr>
   </tbody>
 </table></div>
-<small class="note">Success as k/n with the rate and its Wilson 95% interval. Shaded rows are below the capability floor. Llama's runs are the frozen Nov 26 data, copied unchanged (all files identical). Claude Haiku is Claude Haiku 5.5, run through Claude Code.</small>
+<small class="note">Success as k/n with the rate and its Wilson 95% interval. Shaded rows are below the capability floor. Llama's runs are the registered data, copied unchanged (all files identical). Claude Haiku is Claude Haiku 5.5, run through Claude Code.</small>
 
 <div class="card">
   <h2>Post hoc 1. A capability floor: five small models fail almost everything</h2>
@@ -230,13 +230,13 @@ footer .wrap { padding-block: 18px; color: var(--muted); font-size: 12.5px; disp
   <small class="note">On a 0 to 1 scale, where 0.5 is a coin flip. Bootstrap 95% intervals 0.215 to 0.315 and 0.290 to 0.399, both fully below 0.5. This is a property of the rules on this model, not a code error: the same code reproduces the frozen Llama values (494 values compared, 0 differ).</small>
 </div>
 
-<div class="callout warn"><p><b>Limits of the Dec 1 results.</b> All post hoc. Detection rests on 2 of 7 models, the only ones with at least 10 clean successes on both tool sets. Claude ran through the Claude Code command line tool, which resends the conversation on every call and has no temperature or seed, so its token and timing features differ in scale from the local models'. Gemma 2 2B replaced Gemma 3 4B, which would not run on the Ollama version the other local models use. One swap between two tool sets built for this testbed, on synthetic tasks.</p></div>
+<div class="callout warn"><p><b>Limits of the seven model results.</b> All post hoc. Detection rests on 2 of 7 models, the only ones with at least 10 clean successes on both tool sets. Claude ran through the Claude Code command line tool, which resends the conversation on every call and has no temperature or seed, so its token and timing features differ in scale from the local models'. Gemma 2 2B replaced Gemma 3 4B, which would not run on the Ollama version the other local models use. One swap between two tool sets built for this testbed, on synthetic tasks.</p></div>
 
 <div class="card"><h3>Where the numbers come from</h3>
 <ul class="plain">
-<li>Nov 26 results: <code>experiments/EXP-01-agent-telemetry/results/final_v2/FULL_REPORT_v2.md</code>, the registered final report, and the tie errata <code>results/ERRATA_final_v2_2026-11-28.md</code>.</li>
-<li>Dec 1 results: <code>results/mm_v3/MM_V3_REPORT.md</code> (Headline and sections 7 and 8), generated by code from the snapshot frozen Dec 1, 2026 at 10:04 am. The PDF above is that report.</li>
-<li>Run, success, clean success, gave up and step budget counts were recounted from the label files of both snapshots on Dec 2, 2026, and agree.</li>
+<li>Registered results: <code>experiments/EXP-01-agent-telemetry/results/final_v2/FULL_REPORT_v2.md</code>, the registered final report, and the tie errata <code>results/ERRATA_final_v2_2026-11-28.md</code>.</li>
+<li>Seven model results: <code>results/mm_v3/MM_V3_REPORT.md</code> (Headline and sections 7 and 8), generated by code from one frozen snapshot. The PDF above is a shortened version of that report, with its tables copied unchanged.</li>
+<li>Run, success, clean success, gave up and step budget counts were recounted from the label files of both snapshots, and agree.</li>
 </ul></div>
 
 </div></main>
